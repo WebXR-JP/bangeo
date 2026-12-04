@@ -15,6 +15,12 @@
 	],
 	"articles": [
 		{
+			"slug": "steam-frame-steamos-0-5-webxr",
+			"filename": "steam-frame-steamos-0-5-webxr",
+			"assetDir": "news",
+			"thumbnail": "/assets/news/steam-frame-steamos-0-5-webxr.webp"
+		},
+		{
 			"slug": "quest-browser-156-webgpu-webxr",
 			"filename": "quest-browser-156-webgpu-webxr",
 			"assetDir": "news",
