@@ -1,0 +1,33 @@
+---
+title: "Steam FrameのWebXRが安定版に。SteamOS 0.5とChromium 157以降で有効化"
+description: "ValveがSteamOS 0.5を全ユーザー向けに公開。Steam Frame本体のChromiumでWebXRを試す条件と、実機で確認したい点をまとめます。"
+date: "2026-12-04"
+category: "NEWS"
+tags: ["WebXR", "Steam Frame", "SteamOS", "Chromium"]
+author: "BANGEO Team"
+thumbnail: "/assets/tech/pcvr-webxr-guide.webp"
+---
+
+ValveはSteam Frame向けに**SteamOS 0.5を全ユーザー向けに公開**しました。[公式リリースノート](https://store.steampowered.com/news/app/4165890/view/694278903563291555)のOS欄には、**Chromium 157以降でWebXRを有効にする**と記載されています。これまでは[SteamOS 0.5.7 Betaなどで案内されていた対応](/tech-articles/steam-frame-steamos-0-5-7-webxr)ですが、今回から安定版も対象になりました。
+
+## Steam Frame本体のブラウザが対象
+
+今回の変更は、Steam Frame上のChromiumでWebページを開き、そこでVR体験を始める場合のものです。PC上で動くVRアプリをSteam Frameへストリーミングする場合とは、どこでアプリが動くかが違います。[SteamworksのSteam Frame開発者向け資料](https://partner.steamgames.com/doc/steamhardware/steamframe)でも、端末上で動くアプリとPCからのストリーミングは別の使い方として案内されています。
+
+![端末内でChromiumからWebXRを開く経路と、PCで動くVRアプリをSteam Frameへ転送する経路の比較](/assets/news/steam-frame-steamos-0-5-webxr-paths.svg)
+
+SteamOSを更新したら、ブラウザのバージョンも確認してください。Valve担当者はBeta当時、ヘッドセットの「+」メニューにある「Install Chromium」を案内していました。安定版のリリースノートが明記しているのはChromium 157以降という条件です。[Valve担当者の案内](https://steamcommunity.com/app/4165890/discussions/1/590690402783379841/)
+
+## 最初はVRセッションだけを試す
+
+1. Steam Frame本体のSteamOSとChromiumのバージョンを確認します。
+2. 本体のChromiumで、[Immersive WebのVRサンプル](https://immersive-web.github.io/webxr-samples/immersive-vr-session.html)を開き、「Enter VR」を押します。
+3. VRが始まったら、両目に映像が出るか、頭を動かすと視点が追従するか、終了後にブラウザへ戻れるかを確認します。コントローラー入力は[公式サンプル一覧](https://immersive-web.github.io/webxr-samples/)から別に確認できます。
+
+BANGEOではSteam Frameの実機動作を確認していません。Valveの発表だけでは、`immersive-ar`、ハンドトラッキング、Depth Sensing、WebXR Layers、WebGPUを使ったXR描画の可否は分かりません。自分のコンテンツが使う機能は、基本のVRセッションとは分けて試してください。
+
+## 同時期のWebXR動向
+
+- **WebXR Layers**：12月2日付の[W3C作業草案](https://www.w3.org/TR/2026/WD-webxrlayers-1-20261202/)では、左右分割では左半分、上下分割では上半分が初期状態で左目に割り当てられます。これは仕様草案の変更で、Steam FrameのLayers対応を示すものではありません。
+- **Quest Browser**：[157.0の公式ノート](https://developers.meta.com/vr/downloads/package/browser/157.0/?view=full_width)は11月18日付。Chromium 157への更新と性能・信頼性・セキュリティの改善が中心です。Steam FrameとChromiumの番号が同じでも、使えるWebXR機能が同じとは限りません。
+- **ブラウザで見られる3DGS**：[永楽館の館内](https://hololab.arrival.space/eirakukan)は、[寸法計測、再利用しやすいメッシュ、見た目を再現する3DGSを使い分けた事例](https://prtimes.jp/main/html/rd/p/000000147.000023638.html)です。[撮影資料の36〜37枚目](https://www.docswell.com/s/lileaLab/K6NXY9-261201)には、通路の中央だけを撮ると横から見たときに崩れやすい例があります。ブラウザで見られる制作事例で、Steam FrameでのVR動作は未確認です。
