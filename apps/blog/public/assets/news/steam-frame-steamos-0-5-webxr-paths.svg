@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="592" viewBox="0 0 960 592" role="img" aria-labelledby="title desc">
+<title id="title">Steam FrameでVRを開く二つの経路</title>
+<desc id="desc">WebXRはSteam Frame本体のChromiumで実行。PCストリーミングではPCで動くVRアプリの映像をSteam Frameへ転送する。</desc>
+<rect width="960" height="592" rx="28" fill="#f5f4fe"/>
+<g font-family="'Noto Sans CJK JP', 'Hiragino Sans', sans-serif" fill="#211941">
+ <text x="48" y="78" font-size="42" font-weight="700">Steam FrameでVRを開く二つの経路</text>
+ <rect x="42" y="118" width="876" height="188" rx="20" fill="#e8e2fa"/>
+ <text x="70" y="172" font-size="35" font-weight="700">端末本体でWebXR</text>
+ <rect x="70" y="198" width="330" height="60" rx="12" fill="#ffffff"/>
+ <rect x="514" y="198" width="362" height="60" rx="12" fill="#ffffff"/>
+ <path d="M425 228h63m-14-13 14 13-14 13" fill="none" stroke="#6a46ac" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="235" y="239" font-size="30" text-anchor="middle">本体のChromium</text>
+ <text x="695" y="239" font-size="30" text-anchor="middle">WebXR体験を実行</text>
+ <text x="70" y="286" font-size="23">Valve公表の条件：SteamOS 0.5、Chromium 157以降</text>
+ <rect x="42" y="326" width="876" height="188" rx="20" fill="#e0eff8"/>
+ <text x="70" y="380" font-size="35" font-weight="700">PCからストリーミング</text>
+ <rect x="70" y="406" width="330" height="60" rx="12" fill="#ffffff"/>
+ <rect x="514" y="406" width="362" height="60" rx="12" fill="#ffffff"/>
+ <path d="M425 436h63m-14-13 14 13-14 13" fill="none" stroke="#21688c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="235" y="447" font-size="30" text-anchor="middle">PCでVRアプリを実行</text>
+ <text x="695" y="447" font-size="30" text-anchor="middle">Steam Frameで表示</text>
+ <text x="70" y="493" font-size="23">PCからヘッドセットに映像を転送</text>
+ <text x="48" y="561" font-size="23" fill="#51496b">概念図：SteamOS 0.5のWebXRの告知は上段の経路が対象</text>
+</g>
+</svg>
