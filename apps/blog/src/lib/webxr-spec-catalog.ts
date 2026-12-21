@@ -445,7 +445,7 @@ export const webxrSpecCatalog: WebXRSpecEntry[] = [
 		featureName: "webgpu",
 		name: "WebGPU Binding",
 		specName: "WebXR/WebGPU Binding",
-		specUrl: "https://immersive-web.github.io/WebXR-WebGPU-Binding/",
+		specUrl: "https://immersive-web.github.io/webxr-webgpu-binding/",
 		maturity: "draft",
 		description:
 			"WebGPUで描いた映像をWebXRセッションへ出力するための連携仕様です。",
@@ -460,10 +460,11 @@ export const webxrSpecCatalog: WebXRSpecEntry[] = [
 		id: "body-tracking",
 		featureName: "body-tracking",
 		name: "Body Tracking",
-		specName: "WebXR Body Tracking（ベンダー拡張）",
-		maturity: "vendor",
+		specName: "WebXR Body Tracking Module - Level 1",
+		specUrl: "https://immersive-web.github.io/body-tracking/",
+		maturity: "draft",
 		description:
-			"ヘッドセットやトラッカーで体の動きを読み取り、全身の姿勢を取得する拡張機能です。アバターの動作反映に使います。",
+			"ヘッドセットやトラッカーで体の動きを読み取り、全身の姿勢を取得する仕様です。コミュニティグループの草案の段階です。アバターの動作反映に使います。",
 		whyNote:
 			"頭と手の位置だけでは腰や脚の動きが分からず、アバターの下半身は推測で補うしかありません。全身の関節を取得できれば実際の動きをそのまま反映できます。",
 	},

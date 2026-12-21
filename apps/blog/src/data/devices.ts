@@ -26,18 +26,16 @@ export const VR_DEVICES: DeviceWebxrSummary[] = [
 			status: "条件付き対応",
 			detail: `${STEAM_FRAME_WEBXR.summary} ${STEAM_FRAME_WEBXR.limitations}（${STEAM_FRAME_WEBXR.lastChecked}に公式情報を確認）`,
 		},
-		browsers: [
-			"Chromium 157以降（SteamOS 0.5.7 Beta。配布元や設定条件は個別確認が必要）",
-		],
+		browsers: ["Chromium 157以降（SteamOS 0.5以降）"],
 		connectionType:
 			"スタンドアロン（SteamOS）。PCからVRコンテンツを無線ストリーミングできます。",
-		priceRange: "地域・構成によって異なります（公式ストアで確認が必要）",
-		availability: "販売状況は地域によって異なります（公式ストアで確認が必要）。",
+		priceRange: "199,980円（256GB）、244,980円（1TB）（税込）",
+		availability: "販売中（日本では2026年9月15日にKOMODO STATIONで発売）。",
 		notes: [
 			"Valveはスタンドアロン動作とSteamVR・OpenXRへの対応を案内しています。",
-			"Preview CandidateとChrome 157のテストビルド・権限調整による第三者の起動報告がありますが、Betaの標準状態での動作保証ではありません。",
 			`WebXR対応の公式発表: ${STEAM_FRAME_WEBXR.sourceUrl}`,
 			"出典: https://partner.steamgames.com/doc/steamhardware/steamframe",
+			"価格と発売日の出典（報道）: https://www.famitsu.com/article/202609/87944",
 		],
 	},
 	{
@@ -272,6 +270,31 @@ export const VR_DEVICES: DeviceWebxrSummary[] = [
 		],
 	},
 	{
+		id: "pico-space-pro",
+		name: "PICO Space Pro",
+		type: "VR/MR",
+		manufacturer: "PICO",
+		webxrSupport: {
+			status: "未確認",
+			detail:
+				"PICO OS 6の開発者向け資料は、ブラウザで開くWebXRコンテンツを対応アプリの種類に挙げています。実機での動作は未確認です（2026年12月22日確認）。",
+		},
+		browsers: ["PICO OS 6の標準ブラウザ（バージョンは未確認）"],
+		connectionType: "ヘッドセットと別体の本体をケーブルで接続（PICO OS 6）。",
+		priceRange:
+			"中国では15,999元（256GB）、17,499元（512GB）。日本での価格は未発表",
+		availability:
+			"2026年12月2日に中国で発表され、予約を受け付けています（12月20日ごろ到着予定と報道）。日本での発売は未発表です。",
+		notes: [
+			"片目3840×3552のMicro-OLED、視野角は水平105度・垂直85度です。",
+			"ヘッドセットの重さは264g（ケーブルを除く）、本体は390gです。",
+			"コントローラーは別売りで、視線とピンチ、ハンドトラッキングでも操作できます。",
+			"出典: https://www.picoxr.com/cn/products/pico-space-pro/specs",
+			"WebXRの記載: https://developer.picoxr.com/document/discover/spatial-app-types/",
+			"価格と到着時期の出典（報道）: https://ithome.com/1/037/611.htm",
+		],
+	},
+	{
 		id: "samsung-galaxy-xr",
 		name: "Samsung Galaxy XR",
 		type: "VR/MR",
@@ -279,7 +302,7 @@ export const VR_DEVICES: DeviceWebxrSummary[] = [
 		webxrSupport: {
 			status: "対応",
 			detail:
-				"Chrome on Android XRの公式API一覧ではWebXRに対応しています。端末ごとのモードや機能の取得条件は個別の確認が必要です（2026年10月14日確認）。",
+				"Chrome on Android XRの公式API一覧ではWebXRに対応しています。端末ごとのモードや機能の取得条件は個別の確認が必要です（2026年12月22日確認）。",
 		},
 		browsers: ["Chrome for Android XR", "Samsung Internet（Android XR向け）"],
 		connectionType: "スタンドアロン（Android XR）。",
@@ -305,17 +328,20 @@ export const AR_DEVICES: DeviceWebxrSummary[] = [
 		webxrSupport: {
 			status: "未確認",
 			detail:
-				"公式のWebXR 3Dペイントデモは公開されていますが、製品版での実機検証待ちです（2026年10月13日確認）。Android XRの対応一覧とAURAでの実測結果は分けて確認します。",
+				"公式のWebXR 3Dペイントデモは公開されていますが、製品版での動作は未確認です（2026年12月22日確認）。Android XRの対応一覧とAURAでの実測結果は分けて確認します。",
 		},
 		browsers: ["Chrome（製品ページのアプリ一覧に記載。OSとChromeのバージョンは未確認）"],
 		connectionType: "専用コンピュートパックとの有線接続（Android XR）。",
-		priceRange: "地域・構成によって異なります（公式案内で確認が必要）",
-		availability: "予約・出荷状況は地域ごとの公式案内で確認が必要です。",
+		priceRange:
+			"229,800円（12GB/256GB）、269,800円（16GB/512GB）（税込。2026年末までは29,900円引きの案内あり）",
+		availability: "販売中（日本では2026年11月27日発売）。",
 		notes: [
 			"視野角70°の光学シースルー方式で、6DoFとハンドトラッキングが案内されています。カメラパススルーとは表示方式が異なります。",
 			"immersive-ar・immersive-vr、フラグ設定、入力プロファイル、コントローラー、Depth・Anchorsの取得条件は実機未確認です。",
 			"LayersとWebGPUのWebXR連携は未確認です。通常ページのWebGPU対応からそのまま推測することはできません。",
-			"出典: https://www.xreal.com/us/aura",
+			"価格の出典: https://www.xreal.com/jp/aura",
+			"発売日の出典（報道）: https://www.phileweb.com/news/d-av/202611/02/66288.html",
+			"発売当日の販売状況（報道）: https://smhn.info/202611-xreal-aura-amazon-launch-199900",
 			"公式デモ: https://www.xreal.com/uk/blog/project-aura-google-io-2026",
 		],
 	},
@@ -380,8 +406,8 @@ export const AR_DEVICES: DeviceWebxrSummary[] = [
 		availability: "販売中（2025年10月22日にM5チップ搭載モデルが発売）。",
 		notes: [
 			"視線と手のジェスチャーを中心に操作します。",
-			"一次情報: https://bugs.webkit.org/show_bug.cgi?id=305459 （2026年1月にimmersive-ar未対応時の誤判定を修正）",
-			"visionOSのSafariはimmersive-vrに対応していますが、immersive-arの対応は確認できていません（2026年10月14日確認）。",
+			"Safari 27.3（2026年12月14日公開）で、WebXRのHit Testの不具合が修正されました。一次情報: https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes",
+			"visionOSのSafariはimmersive-vrに対応していますが、immersive-arの対応は確認できていません（2026年12月22日確認）。",
 			"M5チップを搭載し、最大120Hzのリフレッシュレートに対応しています。",
 			"デュアルニットバンドにより装着感が見直されています。",
 		],

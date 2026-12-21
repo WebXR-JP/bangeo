@@ -1,0 +1,96 @@
+---
+title: "three.js r188とPlayCanvas 2.25.0のWebXR更新：WebGPU描画とXR中の解像度変更"
+description: "three.js r188のWebGPUを使ったXR描画の改善と光源推定の互換性に関わる変更、PlayCanvas 2.25.0で可能になったXR中の解像度変更やQuest向けの修正を紹介します。"
+date: "2026-12-22"
+category: "NEWS"
+tags: ["three.js", "PlayCanvas", "WebXR", "WebGPU", "Meta Quest", "visionOS"]
+author: "BANGEO Team"
+thumbnail: "/assets/tech/playcanvas-visionpro-webgpu-input-fixes.webp"
+---
+
+年末に、主要な3DエンジンのWebXR対応が続けて更新されました。[three.js r188](https://github.com/mrdoob/three.js/releases/tag/r188)は12月21日、[PlayCanvas 2.25.0](https://github.com/playcanvas/engine/releases/tag/v2.25.0)は12月17日の公開です。
+
+three.jsでは、WebGPUを使ったXR描画にvisionOS向けの対応が入りました。PlayCanvasでは、XRを終了せずに描画の解像度を変えられます。どちらも公開されたソースコードとリリース情報から確認した内容で、BANGEOでの実機検証は行っていません。
+
+## 先に確認したいこと
+
+| 使っている機能 | 更新時に見る点 |
+| --- | --- |
+| three.jsの`XREstimatedLight` | `lightProbe`の中身が変わった。`sh`を読むコードは動かない |
+| three.jsの`LightProbe` | 非推奨になり、照明として働かない |
+| three.jsの`WebGPURenderer`とXR | 深度の渡し方が変わった。アンチエイリアスの見え方を確認 |
+| PlayCanvasの`framebufferScaleFactor` | XR中にも変更できるようになった |
+| PlayCanvasのハンドトラッキングとUI | Questでの手の見失いや、メニュー操作の修正が多数 |
+
+## three.js r188：WebGPUのXR描画が深度を渡せるように
+
+[visionOS対応の変更](https://github.com/mrdoob/three.js/pull/35028)では、`WebGPURenderer`でXRを描くとき、端末側が求める場合に奥行きの情報（深度）も渡すようになりました。深度は、頭の動きに合わせて映像を補正する処理などに使われます。
+
+あわせて、次の点も直っています。
+
+- visionOSでは、最初のフレームまで描画先の大きさが0になる場合がある。大きさが決まった時点で合わせ直す。
+- `VRButton`、`ARButton`、`XRButton`は、開始に失敗したときにエラーを記録し、セッションを終了する。
+
+深度を端末へ直接渡す構成では、描画先のアンチエイリアス（MSAA）が無効になります。更新後に輪郭のギザギザが目立つ場合は、この変更を疑ってください。
+
+`WebGPURenderer`のXR対応は、使うブラウザがWebGPUとWebXRの連携に対応していることが前提です。Quest Browserでは[156.0のリリースノート](/tech-articles/quest-browser-156-webgpu-webxr)に対応が記載されています。
+
+## 現実の明るさを使うARは修正が必要なことも
+
+`XREstimatedLight`は、周囲の明るさを推定して3Dモデルに反映する部品です。r188では内部の`lightProbe`が、従来の`LightProbe`から`LightProbeGridWebGL`に変わりました。
+
+```js
+import { XREstimatedLight } from "three/addons/webxr/XREstimatedLight.js";
+
+const estimatedLight = new XREstimatedLight(renderer);
+
+estimatedLight.addEventListener("estimationstart", () => {
+  scene.add(estimatedLight);
+});
+
+estimatedLight.addEventListener("estimationend", () => {
+  scene.remove(estimatedLight);
+});
+```
+
+このように部品ごとシーンへ加えているだけなら、書き方は変わりません。`estimatedLight.lightProbe.sh`を読んで独自の処理をしている場合は、値の取り出し方を変える必要があります。
+
+また、環境光が金属などの反射にも影響するようになったため、WebXRを使わないシーンでも、見た目が明るくなることがあります。詳しくは[公式の移行ガイド](https://github.com/mrdoob/three.js/wiki/Migration-Guide)の「187 → 188」を確認してください。
+
+## PlayCanvas 2.25.0：XR中に解像度を変えられる
+
+これまで`framebufferScaleFactor`は、XRを始めるときにしか決められませんでした。2.25.0では[体験の途中でも変更](https://github.com/playcanvas/engine/pull/10379)できます。
+
+```js
+// 処理が重い場面だけ、縦横それぞれ70%の解像度で描く
+app.xr.framebufferScaleFactor = 0.7;
+```
+
+変更すると、次のフレームから新しい描画先に切り替わります。固定フォービエーション（視界の周辺を粗く描く設定）は引き継がれます。変更のたびに描画先を作り直すので、毎フレーム変えたり、スライダーを動かしている間ずっと変えたりするのは避けるよう、APIの説明に書かれています。
+
+重い場面に入る前や設定画面で切り替えるなど、回数を絞って使うのがよさそうです。
+
+## Quest向けの修正と新しいサンプル
+
+PlayCanvasの[リリースノート](https://github.com/playcanvas/engine/releases/tag/v2.25.0)には、XR関連の変更が20件近く並んでいます。Questで開発している人に関係が深いのは次の項目です。
+
+- Quest Browserが手を1点につぶれた状態で返したとき、手を見失ったものとして扱う。
+- Quest Browserのメッシュ検出への対応を正しく判定する。
+- 深度センシングで、Questが返す深度の範囲と、測った視点の情報を取り出せる。
+- XRを始めたとき、カメラの親オブジェクトではなく、頭の位置を開始地点に合わせる。
+- メニューのボタンを、指先が届いた位置で押せるようにする。
+
+サンプルも作り直されました。`xr-performance`では、フレームレート、フォービエーション、解像度をXR内で変えながら負荷を比べられます。`ar-room-understanding`は、ヘッドセットが部屋をどう認識しているかを確かめるサンプルです。
+
+## 更新の進め方
+
+どちらも、まず普段の画面表示を確認し、次にXRの開始と終了、最後に手の入力や光源推定などの個別機能を試すと、問題の場所を絞りやすくなります。
+
+three.jsは削除された部品も多いため、r186以前から上げる場合は移行ガイドを順に確認してください。PlayCanvasで解像度の切り替えを試すときは、同じ場面で0.7と1.0を比べ、文字の読みやすさも見ておくと判断しやすくなります。
+
+## 参考情報
+
+- [three.js r188 リリース](https://github.com/mrdoob/three.js/releases/tag/r188)
+- [three.js Migration Guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide)
+- [WebXRのvisionOS対応 #35028](https://github.com/mrdoob/three.js/pull/35028)
+- [PlayCanvas Engine v2.25.0 リリース](https://github.com/playcanvas/engine/releases/tag/v2.25.0)

@@ -1,0 +1,113 @@
+---
+title: "WebXR Layersの動画機能が拡張：魚眼映像、2D動画の立体化、パネル寸法の注意点"
+description: "2026年12月18日付のWebXR Layers草案を解説。魚眼レンズの映像、左右別の映像を持つ動画、2D動画の立体表示に加え、XRQuadLayerのwidthが半分の長さを表す点を整理します。"
+date: "2026-12-22"
+category: "TECH"
+tags: ["WebXR", "WebXR Layers", "VR動画", "Immersive Web", "Quest Browser"]
+author: "BANGEO Team"
+thumbnail: "/assets/tech/threejs-r184-webxr-layers.webp"
+---
+
+VRの中で動画や操作パネルをきれいに見せる[WebXR Layers API Level 1](https://www.w3.org/TR/webxrlayers-1/)が、2026年12月に続けて更新されました。12月18日付のワーキングドラフトには、**魚眼レンズの映像をそのまま表示するレイヤー**と、**2D動画を立体に見せるための設定**が入っています。
+
+さらに、平面パネルの大きさの意味も明確になりました。`width: 1`と書いたパネルの横幅は、1メートルではなく2メートルです。
+
+仕様の草案に入ったことと、ブラウザで使えることは別です。新しい動画機能に対応したブラウザは確認できていません。BANGEOでも実機では試していません。
+
+## 魚眼レンズの映像を変換せずに流せる
+
+180度カメラなどの魚眼映像は、これまで正距円筒図法に変換してから配信するか、自作のシェーダーで補正する必要がありました。新しい`XRFisheyeLayer`では、レンズの情報を渡すと、ブラウザ側が正しい向きに補正して表示します。
+
+```js
+const binding = new XRMediaBinding(session);
+
+if ("createFisheyeLayer" in binding) {
+  const layer = binding.createFisheyeLayer(video, {
+    space: referenceSpace,
+    layout: "stereo-left-right",
+    lens: {
+      model: "equidistant",
+      fieldOfView: Math.PI, // 180度
+    },
+  });
+  session.updateRenderState({ layers: [layer, projectionLayer] });
+}
+```
+
+`referenceSpace`には`local`などを使います。`viewer`は指定できません。レンズのモデルは`equidistant`、`equisolid`、`polynomial`、`omnidirectional`の4種類です。左右のレンズで特性が違うカメラには、右目用の`rightLens`も指定できます。
+
+レンズの値は、撮影したカメラの資料や校正データから用意します。動画ファイルから自動で読み取る仕組みは、[12月1日の議事録（草案）](https://www.w3.org/2026/12/01-immersive-web-minutes.html)でもまだ決まっていないとされています。
+
+## 左右の映像を持つ動画には`stereo`を指定
+
+動画用レイヤーの`layout`に`stereo`を指定したときの動作も決まりました。MV-HEVCなど、1つのファイルに左右の映像を別々に持てる形式のための設定です。
+
+| 動画の作り | `layout`の値 |
+| --- | --- |
+| 1枚の画面の左右に並ぶ | `stereo-left-right` |
+| 1枚の画面の上下に並ぶ | `stereo-top-bottom` |
+| 左右の映像を別々に持つ | `stereo` |
+| 普通の2D動画 | `mono` |
+
+`stereo`を指定しても、動画に映像が1つしかない場合や、ブラウザが左右を分けて出せない場合は、両目に同じ映像が表示されます。このときも`layout`の値は`stereo`のままなので、値を見ても立体表示かどうかは分かりません。
+
+確認するときは、左目用と右目用に違う文字や色を入れた短い動画を使い、片目ずつ閉じて見るのが確実です。
+
+## 2D動画は、許可しても立体になるとは限らない
+
+`allowSyntheticStereo: true`は、普通の2D動画から奥行きを推定し、立体に見せることを許可する設定です。`mono`の動画にだけ効きます。
+
+```js
+const layer = binding.createQuadLayer(video, {
+  space: referenceSpace,
+  layout: "mono",
+  allowSyntheticStereo: true,
+});
+```
+
+端末の性能や利用者の設定によって、ブラウザはこの設定を無視したり、途中で切り替えたりできます。立体になっているかをページから調べることもできません。字幕や図面のように奥行きの誤りが困る映像では、使わないほうがよいでしょう。
+
+Quest Browserでは、[154.1](https://developers.meta.com/vr/downloads/package/browser/154.1/)（10月29日付）に、立体動画を自動で見分けてページ内で3D表示する実験フラグが入っています。これは立体用に作られた動画を見分ける機能で、2D動画を立体にする`allowSyntheticStereo`とは別のものです。
+
+## `width: 1`のパネルは横幅2メートル
+
+平面パネルの`XRQuadLayer`では、`width`と`height`が**中心から端までの長さ**だと明記されました。全体の大きさは、指定した値の2倍です。
+
+![XRQuadLayerのwidthとheightは中心から端までの長さを表し、widthが1、heightが0.5なら全体は横2メートル、縦1メートルになる](/assets/tech/webxr-layers-quad-half-size.svg)
+
+横1.6メートル、縦0.9メートルのパネルを作るなら、次のように半分の値を渡します。
+
+```js
+const widthInMeters = 1.6;
+const heightInMeters = 0.9;
+
+const layer = xrGlBinding.createQuadLayer({
+  space: referenceSpace,
+  viewPixelWidth: 1600,
+  viewPixelHeight: 900,
+  width: widthInMeters / 2,
+  height: heightInMeters / 2,
+});
+```
+
+これは以前からあった[指摘](https://github.com/immersive-web/layers/issues/324)を受けて、説明を補ったものです。APIを直接呼んでいて「思ったより2倍大きい」と感じていた場合は、ここが原因かもしれません。three.jsの`WebGPURenderer`にある`renderer.xr.createQuadLayer()`は、r188のソースコードでは内部で値を半分にしています。こちらには全体の大きさをそのまま渡してください。
+
+## 動画レイヤーでは`redraw`を待たない
+
+12月17日の[変更](https://github.com/immersive-web/layers/pull/351)で、動画用レイヤーは`redraw`イベントを出さないことになりました。動画の描き直しはブラウザの担当で、`needsRedraw`も常に`false`です。自分で内容を描くパネルでは、これまでどおり`redraw`に応じて描き直します。
+
+共通の処理でまとめて`redraw`を待っているコードがあれば、動画だけ分けておくと安全です。
+
+## 対応状況の見方
+
+Layersの基本機能は、[Chrome 147のリリースノート](https://developer.chrome.com/release-notes/147)に記載があり、Quest Browserではそれより前から使えます。ただし、動画用の`XRMediaBinding`は、[MDNの互換性データ](https://github.com/mdn/browser-compat-data)ではChromeが未対応、Quest Browserが対応です。
+
+そのため、`layers`が使えるかどうかだけで判断せず、`XRMediaBinding`と`createFisheyeLayer`があるかを順に調べ、使えない場合は通常の3D空間に動画テクスチャを貼る方法を残しておいてください。
+
+## 参考情報
+
+- [WebXR Layers API Level 1（2026年12月18日付）](https://www.w3.org/TR/2026/WD-webxrlayers-1-20261218/)
+- [魚眼映像のレイヤー #345](https://github.com/immersive-web/layers/pull/345)
+- [2D動画の立体表示 #344](https://github.com/immersive-web/layers/pull/344)
+- [`stereo`の定義 #347](https://github.com/immersive-web/layers/pull/347)
+- [パネル寸法の明確化 #352](https://github.com/immersive-web/layers/pull/352)

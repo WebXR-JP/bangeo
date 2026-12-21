@@ -277,7 +277,7 @@ export default function WebXRStatusPage() {
 								<dt>
 									<MarkBadge mark="yes">対応</MarkBadge>
 								</dt>
-								<dd className={NOTE}>対応情報あり（版数は不明）</dd>
+								<dd className={NOTE}>対応情報あり（バージョンは不明）</dd>
 							</div>
 							<div className="flex items-center gap-2">
 								<dt>
@@ -416,7 +416,7 @@ export default function WebXRStatusPage() {
 						</summary>
 						<dl className="divide-y divide-gray-200 px-5 pb-5 text-sm leading-[1.7] text-gray-700">
 							<div className={NOTE_ROW}>
-								<dt className={NOTE_TERM}>Steam Frame（Beta・条件付き）</dt>
+								<dt className={NOTE_TERM}>Steam Frame（条件付き）</dt>
 								<dd className={NOTE_BODY}>
 									<p>
 										{STEAM_FRAME_WEBXR.summary}
@@ -425,7 +425,7 @@ export default function WebXRStatusPage() {
 										に公式情報を確認）
 									</p>
 									<p>
-										Chrome（デスクトップ）欄の版数を、Steam
+										Chrome（デスクトップ）欄のバージョンを、Steam
 										FrameやすべてのOSでの動作条件として読み替えないでください。
 									</p>
 									<p className="flex flex-wrap gap-x-5">
@@ -440,7 +440,7 @@ export default function WebXRStatusPage() {
 											href={STEAM_FRAME_WEBXR.articleUrl}
 											className={NOTE_LINK}
 										>
-											利用条件と実機報告の解説を読む
+											利用条件の解説を読む
 										</Link>
 									</p>
 								</dd>
@@ -467,17 +467,18 @@ export default function WebXRStatusPage() {
 								<dt className={NOTE_TERM}>Quest Browser</dt>
 								<dd className={NOTE_BODY}>
 									<p>
-										WebGPU composition layersは実験機能で、chrome://flagsのwebxr
-										experimentsが必要です。Metaのv207は開発用SDKの版数で、Quest
-										Browserの版数ではありません。
+										156.0のリリースノートにWebXRでのWebGPU対応が記載されています。152.1で加わったWebGPU
+										composition layersは実験機能で、chrome://flagsのwebxr
+										experimentsが必要です。Metaのv207は開発用SDKのバージョンで、Quest
+										Browserのバージョンではありません。
 									</p>
 									<p>
 										<ExternalLink
 											href={WEBXR_STATUS_META.sources.metaHorizonReleaseNotes}
-											label="Quest Browser 152.1のリリースノート"
+											label="Quest Browser 157.0のリリースノート"
 											className={NOTE_LINK}
 										>
-											Quest Browser 152.1のリリースノート
+											Quest Browser 157.0のリリースノート
 										</ExternalLink>
 									</p>
 								</dd>

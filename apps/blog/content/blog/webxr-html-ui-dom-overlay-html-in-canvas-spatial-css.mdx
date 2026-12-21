@@ -2,6 +2,7 @@
 title: "WebXRでHTML UIを表示する3つのアプローチ：DOM Overlay、HTML-in-Canvas、Spatial CSS"
 description: "WebXRでHTML/CSSのUIを扱う3つの手法（DOM Overlay、HTML-in-Canvas、Spatial CSS）の特徴、使い分け、現時点での注意点を解説します。"
 date: "2026年6月11日"
+updated: "2026-12-22"
 category: "TECH"
 tags:
   - "WebXR"
@@ -132,6 +133,24 @@ BANGEOでは、WebXR UIを次の4層に分けて整理しています。詳細�
 | Spatial CSS | 提案・議論中 | — |
 
 DOM OverlayとHTML-in-Canvasの違いは[比較表](/webxr-status#webxr-ui-comparison)でも確認できます。
+
+## 2026年12月22日追記：HTML-in-CanvasとSpatial CSSの現在
+
+公開後に、HTML-in-CanvasとSpatial CSSの両方で状況が変わりました。本文のHTML-in-Canvasの書き方と提供状況は、2026年6月時点のものです。
+
+**HTML-in-Canvas**は、オリジントライアルを終えて[Chrome 157で正式に提供](https://developer.chrome.com/blog/html-in-canvas)されました。書き方も変わっています。以前の`layoutsubtree`に代わり、canvasに`content="drawable"`、描画したい子要素に`drawable`を付けます。
+
+```html
+<canvas id="scene" content="drawable">
+  <div id="panel" drawable>
+    <button>Buy</button>
+  </div>
+</canvas>
+```
+
+2D canvasでは引き続き`drawElementImage()`を使います。WebGLとWebGPUでは、[互換性データ](https://github.com/mdn/browser-compat-data)に`texElementSubImage2D()`と`drawElementImageToTexture()`が載っています。これは通常のWebページでの対応で、WebXRのセッション内で同じように使えることは確認していません。Quest Browserでは、WebXR内でHTML-in-Canvasの操作位置を判定する機能が[154.0](https://developers.meta.com/vr/release-notes/web/)で実験的に加わった段階です。
+
+**Spatial CSS**は、2026年12月17日にW3Cの最初の公開ワーキングドラフトになりました。visionOS 27.3のSafariでは、一部をプレビューとして試せます。手順は[Safari 27.3のSpatial CSSの解説](/tech-articles/safari-27-3-spatial-css-portals-webxr)にまとめています。
 
 ## 関連リンク
 

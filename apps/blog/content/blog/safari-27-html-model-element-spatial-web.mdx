@@ -2,7 +2,7 @@
 title: "Safari 27のHTML model要素とは？Webページに3Dモデルを埋め込む仕組みと使い方"
 description: "Safari 27 betaでiOS、iPadOS、macOSにも広がったHTML model要素を解説。USDZ、source要素によるフォールバック、ready Promise、orbit操作、AR Quick Lookとの関係を紹介します。"
 date: "2026年6月12日"
-updated: "2026-10-14"
+updated: "2026-12-22"
 category: "TECH"
 tags:
   - "HTML model"
@@ -211,6 +211,10 @@ Safari 27 betaの`<model>`対応拡大は、Web 3Dにとって象徴的なアッ
 会議後、[width/height属性の定義を明確化するPR #159](https://github.com/immersive-web/model-element/pull/159)が日本時間10月14日07:44にマージされました。属性は非負整数で、CSSピクセルによる希望寸法を表し、0も許可するという追記です。これは仕様ソースの変更であり、各ブラウザへの実装配布を示すものではありません。
 
 [fit計算のPR #158](https://github.com/immersive-web/model-element/pull/158)は10月14日の確認時点で未マージです。単位や配置の詳細は継続中の議論として扱い、商品モデルの実寸とHTML上の表示領域を別々に記録してください。[ReSpecからBikeshedへの移行 #156](https://github.com/immersive-web/model-element/pull/156)もマージされましたが、こちらは仕様の編集・公開形式の変更です。
+
+## 2026年12月22日追記：STLや座標の向きが草案に追加
+
+12月に入り、仕様草案にSTL形式の扱い、`surfacecolor`属性、アニメーションの再生API、Y軸を下向きにする座標の変更が加わりました。まだ草案の段階で、Safariでの対応は確認していません。詳しくは[HTML model要素の12月の変更点](/tech-articles/html-model-element-stl-animation-coordinates)で解説しています。
 
 ## 関連リンク
 
