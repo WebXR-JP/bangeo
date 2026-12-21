@@ -155,7 +155,9 @@ function SupportBadge({ value }: { value: string }) {
 		return <MarkBadge mark="no">未対応</MarkBadge>;
 	}
 	const isSupported =
-		normalized === "対応" || /\+$/.test(normalized) || /^\d/.test(normalized);
+		/^対応(（|$)/.test(normalized) ||
+		/\+$/.test(normalized) ||
+		/^\d/.test(normalized);
 	if (TRIAL_VALUES.includes(normalized) || !isSupported) {
 		return <span className="chip">{normalized}</span>;
 	}
@@ -247,8 +249,8 @@ export default function WebXRStatusPage() {
 							Browserの公式リリースノートなど）。仕様の確認日は各項目に記載しています。
 						</p>
 						<p>
-							確認対象: Quest Browser 152.1（公式リリースノート:
-							2026年10月2日）。
+							確認対象: Quest Browser 157.0（公式リリースノート:
+							2026年11月18日）。
 						</p>
 					</>
 				}
