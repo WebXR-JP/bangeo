@@ -1,0 +1,116 @@
+---
+title: "Safari 27.3でSpatial CSSを試す：visionOSのポータル表示とWebXR修正"
+description: "Safari 27.3のvisionOS向けプレビューで、CSSだけで3Dモデルを奥行きのある空間に並べられるようになりました。有効化の手順、W3C草案との書き方の違い、WebXR Hit Testの修正をまとめます。"
+date: "2026-12-22"
+category: "NEWS"
+tags: ["Safari", "visionOS", "Spatial CSS", "HTML model", "WebXR", "WebKit"]
+author: "BANGEO Team"
+thumbnail: "/assets/tech/safari-27-visionos-immersive-web.webp"
+---
+
+Appleは2026年12月14日に[Safari 27.3](https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes)を公開しました。visionOSでは、**CSSで3Dモデルを奥行きのある空間に配置するSpatial CSSの一部**を、プレビュー機能として試せます。設定で有効にする必要があり、最初から使える機能ではありません。
+
+同じ週の12月17日には、もとになる仕様[CSS Spatial Layout Module Level 1](https://www.w3.org/TR/css-spatial-1/)がW3Cの最初の公開ワーキングドラフトになりました。WebXRのセッションを始めずに、Webページの中で立体を扱う仕組みです。
+
+## 使えるのはvisionOSのSafariだけ
+
+| 項目 | 内容 |
+| --- | --- |
+| 対象 | visionOS 27.3のSafari。Vision Pro実機かvisionOSシミュレーター |
+| 有効化 | 設定 → アプリ → Safari → 詳細 → 機能フラグ → **Spatial CSS Portals** |
+| 主な対象要素 | `<model>`要素（USDZなどの3Dモデル） |
+| iPhone・iPad・Mac | `<model>`要素は使えるが、Spatial CSSのプレビューは対象外 |
+
+手順と対応範囲は[WebKitの解説記事](https://webkit.org/blog/18621/introducing-spatial-css-a-developer-preview/)に基づいています。BANGEOではVision Proの実機とシミュレーターでの動作を確認していません。
+
+## ポータルの中に3Dモデルを並べる
+
+中心になるのは`spatial: portal`です。指定した要素が、奥に3D空間を持つ「窓」になります。中に置いた複数の`<model>`は、同じ空間を共有します。
+
+```html
+<div class="world">
+  <model id="table" src="table.usdz"></model>
+  <model id="lamp" src="lamp.usdz"></model>
+</div>
+
+<style>
+  .world {
+    spatial: portal;
+    portal-action: orbit;
+  }
+
+  #lamp {
+    transform: translateX(30cm);
+  }
+</style>
+```
+
+`transform`は平面上の見せかけではなく、空間内の移動や回転として働きます。`portal-action: orbit`を付けると、閲覧者がシーンを回して見られます。ほかに、3Dモデルに埋め込んだ目印へ別のモデルを合わせるアンカー指定と、360度のHDR画像を照明に使う`environment-map`も、プレビューの対象です。
+
+## ボタン操作でモデルを部屋に出す
+
+`requestVolumetricScene()`を呼ぶと、ポータルの中身をブラウザのウィンドウから出し、閲覧者のいる空間に置けます。ボタンのクリックなど、ユーザーの操作から呼び出す必要があります。
+
+```js
+const world = document.querySelector(".world");
+const button = document.querySelector("#open-scene");
+
+if ("requestVolumetricScene" in world) {
+  button.addEventListener("click", () => {
+    world.requestVolumetricScene();
+  });
+} else {
+  button.hidden = true;
+}
+```
+
+このメソッドはWebKitのプレビューにあるもので、12月18日付のCSS Spatial Layoutの草案には記載がありません。ほかのブラウザでも使える前提にはしないでください。
+
+## プレビューと草案では書き方が違う
+
+Safariのプレビューは、W3Cで仕様が整理される前の提案をもとにしています。たとえば照明用の環境マップは、名前の付け方が変わりました。
+
+```css
+/* Safari 27.3のプレビュー（WebKitの解説記事の書き方） */
+@environment-map {
+  name: "night";
+  format: equirectangular;
+  src: url("night.hdr");
+}
+
+/* W3Cの草案（2026年12月18日付） */
+@environment-map --night {
+  format: equirectangular;
+  src: url("night.hdr");
+}
+```
+
+草案では`portal-action`に`resize`や`pan`もありますが、WebKitの記事が紹介しているのは`orbit`だけです。今書いたコードは、プレビュー用の試作と考えておくのが安全です。
+
+## WebXRではHit Testの不具合を修正
+
+WebXRを使っているサイトに直接関係するのは、Hit Testの修正です。`offsetRay`を省略すると`TypeError`で失敗する不具合が、Safari 27.3で直りました。`offsetRay`はもともと省略できる項目なので、次のような一般的な書き方が影響を受けていました。
+
+```js
+const source = await session.requestHitTestSource({
+  space: viewerSpace,
+});
+```
+
+回避のために`offsetRay: new XRRay()`を渡していた場合は、27.3で外せるか確かめてください。なお、リリースノートに記載があるのはHit Testの修正だけです。`immersive-ar`に対応したという発表ではありません。
+
+## WebXRとの使い分け
+
+Spatial CSSは、ページの中に立体の商品や図を置くための仕組みです。[提案の説明文書](https://github.com/WebKit/explainers/blob/main/css-spatial/explainer.md)にも、WebXRの代わりではないと書かれています。
+
+- **Spatial CSSが向くもの**：商品紹介、立体の図解、文章と並べて見せる3Dモデル。
+- **WebXRが向くもの**：部屋全体を使う体験、手やコントローラーの入力、独自シェーダーでの描画。
+
+`<model>`要素の基本は[Safari 27のHTML model要素の解説](/tech-articles/safari-27-html-model-element-spatial-web)、HTMLを空間に置くほかの方法は[WebXRのUI方式の比較](/tech-articles/webxr-html-ui-dom-overlay-html-in-canvas-spatial-css)で紹介しています。
+
+## 参考情報
+
+- [Apple：Safari 27.3 Release Notes](https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes)
+- [WebKit：WebKit Features for Safari 27.3](https://webkit.org/blog/18661/webkit-features-for-safari-27-3/)
+- [WebKit：Introducing spatial CSS: A developer preview](https://webkit.org/blog/18621/introducing-spatial-css-a-developer-preview/)
+- [W3C：CSS Spatial Layout Module Level 1](https://www.w3.org/TR/css-spatial-1/)

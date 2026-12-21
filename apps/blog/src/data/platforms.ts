@@ -16,11 +16,11 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 		link: "https://developer.android.com/develop/xr/web",
 		category: "browser",
 		features: [
-			"ヘッドセットや有線XRグラス向けにWebXRを案内しています（対応予定・対象例: Samsung Galaxy XR、XREAL AURA）",
+			"ヘッドセットや有線XRグラス向けにWebXRを案内しています（対象例: Samsung Galaxy XR、XREAL AURA）",
 			"公式ドキュメント記載のAPI: Device API / AR / Gamepads / Hit Test / Hand Input / Anchors / Depth Sensing / Light Estimation",
 		],
 		notes:
-			"2026年10月13日確認。XREAL AURAは公式WebXRデモが公開されていますが、製品版での実機検証待ちです。プラットフォーム全体の一覧は、個別端末での動作を保証するものではありません。",
+			"2026年12月22日確認（公式ガイドは12月10日更新）。XREAL AURAは公式WebXRデモが公開されていますが、製品版でのWebXR動作は未確認です。プラットフォーム全体の一覧は、個別端末での動作を保証するものではありません。",
 	},
 	{
 		id: "meta-quest-browser",
@@ -29,10 +29,10 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 		category: "browser",
 		features: [
 			"ChromiumベースのMeta Questシリーズ標準ブラウザで、immersive-vrとimmersive-arに対応しています",
-			"Hand Input Module（15.1+）、Depth Sensing（146.0+ / depth projection）、WebGPU composition layers（152.1 / 実験機能）に対応しています",
+			"Hand Input Module（15.1+）、Depth Sensing（146.0+ / depth projection）、WebXRでのWebGPU描画（156.0+）に対応しています",
 		],
 		notes:
-			"2026年10月14日確認。152.1のリリースノート（2026年10月2日）では、WebGPU composition layersを使うためにchrome://flagsでwebxr experimentsを有効にする必要があると案内されています。端末ごとの配布状況や実測結果は未確認です。一次情報: https://developers.meta.com/vr/downloads/package/browser/152.1/?view=full_width",
+			"2026年12月22日確認。公式ページで確認できる最新は157.0（2026年11月18日付、Chromium 157）です。152.1で加わったWebGPU composition layersは実験機能として案内されています。端末ごとの配布状況や実測結果は未確認です。一次情報: https://developers.meta.com/vr/downloads/package/browser/157.0/?view=full_width",
 	},
 	{
 		id: "wolvic",
@@ -44,7 +44,7 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 			"Meta Quest、PICO、VIVE、Lynxなどの主要なスタンドアロン型ヘッドセットで利用できます",
 		],
 		notes:
-			"Quest・PICO・VIVEの各公式ストアから導入できます。",
+			"Quest・PICO・VIVEの各公式ストアから導入できます。最新は、GeckoベースのWolvic 1.11とChromiumベースのWolvic 1.5です。どちらも2026年12月17日に公開されました（2026年12月22日確認）。公式の変更点にWebXR APIの追加はありません。一次情報: https://wolvic.com/blog/",
 	},
 	{
 		id: "pico-browser",
@@ -56,7 +56,7 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 			"PICO 4やPICO 4 UltraでWebXRのVRコンテンツを開けます",
 		],
 		notes:
-			"PICOスタンドアロン機の標準ブラウザです。別ブラウザとしてWolvicをサイドロードして使う方法もあります。",
+			"PICOスタンドアロン機の標準ブラウザです。別ブラウザとしてWolvicをサイドロードして使う方法もあります。PICO Space ProのPICO OS 6は、開発者向け資料でブラウザのWebXRコンテンツへの対応を案内していますが、実機での動作は未確認です（2026年12月22日確認）。",
 	},
 	{
 		id: "vive-browser",
@@ -79,7 +79,7 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 			"視線と手のジェスチャーでWebXRコンテンツを操作できます",
 		],
 		notes:
-			"2026年10月14日確認。WebKit issue 305459で、visionOSでimmersive-ar未対応時に誤判定する不具合が修正されています。iOS・macOSのSafariとは仕様が異なるため、拡張機能の対応はOSとブラウザのバージョンごとに確認してください。一次情報: https://bugs.webkit.org/show_bug.cgi?id=305459",
+			"2026年12月22日確認。Safari 27.3（2026年12月14日公開）で、offsetRayを省略するとWebXRのHit Testが失敗する不具合が修正されました。immersive-arへの対応は発表されていません。iOS・macOSのSafariとは仕様が異なるため、拡張機能の対応はOSとブラウザのバージョンごとに確認してください。一次情報: https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes",
 	},
 	{
 		id: "chrome-android",
@@ -88,7 +88,7 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 		category: "browser",
 		features: [
 			"ARCore対応端末でWebXR AR Module（immersive-ar）に対応しています",
-			"Hit Test、DOM Overlays、Anchors、Hand Input（131+）に対応しています",
+			"Hit Test、DOM Overlays、Anchors、Hand Input（131+）、Layers・Plane Detection（147+）に対応しています",
 		],
 		notes:
 			"ARCore対応端末が前提です。スマートフォン向けWebXR ARの代表的な実行環境です。",
@@ -106,12 +106,12 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 	},
 	{
 		id: "chromium-steam-frame",
-		name: "Chromium（Steam Frame / SteamOS Beta）",
+		name: "Chromium（Steam Frame / SteamOS）",
 		link: STEAM_FRAME_WEBXR.articleUrl,
 		category: "browser",
 		features: [
 			STEAM_FRAME_WEBXR.summary,
-			"OSのBeta切り替え: Settings > System > System Update Channel",
+			"安定版のSteamOS 0.5以降とChromium 157以降が条件です",
 		],
 		notes: `${STEAM_FRAME_WEBXR.limitations}（${STEAM_FRAME_WEBXR.lastChecked}に公式情報を確認）。一次情報: ${STEAM_FRAME_WEBXR.sourceUrl}`,
 	},

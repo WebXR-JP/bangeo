@@ -1,0 +1,104 @@
+---
+title: "HTML model要素の12月の変更点：STLの扱い、色の指定、アニメーション操作、Y軸の向き"
+description: "2026年12月にHTML model要素の草案へ入った変更を解説。STLを1単位1ミリで扱う案、surfacecolor属性、アニメーションの再生API、Y軸を下向きにそろえた座標の変更点をまとめます。"
+date: "2026-12-22"
+category: "TECH"
+tags: ["HTML model", "STL", "USDZ", "glTF", "Immersive Web", "Safari"]
+author: "BANGEO Team"
+thumbnail: "/assets/tech/safari-27-html-model-element.webp"
+---
+
+3DモデルをHTMLだけで表示する`<model>`要素の[仕様草案](https://immersive-web.github.io/model-element/)に、2026年12月、大きな変更が続けて入りました。3Dプリントで広く使われるSTL形式の扱い、色の指定、アニメーションの再生操作、そして座標の向きです。
+
+いずれもImmersive Webコミュニティグループの草案に入った変更で、W3Cの正式な標準ではありません。**ブラウザで使えるようになったという発表でもありません。** この記事は2026年12月22日時点の草案とリポジトリをもとにしており、ブラウザでの動作は確認していません。
+
+## 12月の変更一覧
+
+| 反映日（日本時間） | 変更 | 影響を受ける人 |
+| --- | --- | --- |
+| 12月5日 | [対応形式と寸法の文書](https://github.com/immersive-web/model-element/blob/main/model-formats.md)を追加。GLB、USDZ、STLを必須形式とする案 | 3Dデータを配信する人 |
+| 12月9日 | [座標軸をCSSの向きに統一](https://github.com/immersive-web/model-element/pull/197) | `entityTransform`を使う人 |
+| 12月17日 | [`surfacecolor`属性を追加](https://github.com/immersive-web/model-element/pull/198) | STLを表示したい人 |
+| 12月18日 | [アニメーションの再生APIを定義](https://github.com/immersive-web/model-element/pull/200) | 動くモデルを扱う人 |
+
+## STLは1単位を1ミリとして扱う案
+
+STLは形状だけを記録する形式で、長さの単位が決まっていません。同じファイルでも、ソフトによって大きさの解釈が変わることがあります。草案に加わった文書では、**STLの1単位を1ミリメートル**として扱います。
+
+| 形式 | 長さの扱い | 10センチを表す数値 |
+| --- | --- | --- |
+| GLB | 1単位が1メートル | 0.1 |
+| USDZ | `metersPerUnit`に従う。省略時は1単位が1センチ | 10（省略時） |
+| STL | 1単位を1ミリとする | 100 |
+
+12月1日の[会議の議事録（草案）](https://www.w3.org/2026/12/01-immersive-web-minutes.html)では、STLはほとんどの場合ミリ単位だという意見が出る一方、標準で決まった単位はないという指摘もありました。STLを扱う企業にも確認しようという話が出ている段階なので、まだ変わる可能性があります。
+
+文書には上限の案もあります。ファイルは64MiBまで、STLの三角形は約140万枚までです。バイナリ形式のSTLでは、ファイル容量の上限により約134万枚になります。
+
+## 色のないモデルにはsurfacecolorを使う
+
+STLには色の情報がありません。そこで、素材を持たないモデルの色をHTMLで指定する`surfacecolor`属性が加わりました。CSSと同じ書き方の色を使えます。
+
+```html
+<model surfacecolor="steelblue" stagemode="orbit">
+  <source src="gear.stl" type="model/stl">
+  <source src="gear.glb" type="model/gltf-binary">
+  <img src="gear.webp" alt="歯車の3Dモデル">
+</model>
+```
+
+細かい決まりは次のとおりです。
+
+- 指定がないとき、または書き方が間違っているときは白になります。
+- 透明度は無視され、必ず不透明になります。
+- 素材を持つGLBやUSDZの色は変わりません。
+- 属性を変更すると、モデルを読み込み直します。
+
+最後の点は、色を選ぶボタンを作るときに影響します。押すたびに読み込みが起きるので、頻繁に切り替える用途には向きません。
+
+## 動画のようにアニメーションを操作する
+
+再生まわりは、`<video>`に近い形になりました。`play()`と`pause()`、現在位置の`currentTime`、長さの`duration`、速度の`playbackRate`、停止中かを示す`paused`がそろいます。
+
+```js
+const model = document.querySelector("model");
+await model.ready;
+
+if (model.duration > 0) {
+  // 最後のコマから逆再生する
+  model.currentTime = model.duration;
+  model.playbackRate = -1;
+  await model.play();
+}
+```
+
+再生の対象は、ファイル内の最初のアニメーションだけです。`play()`は、アニメーションがないモデルでは失敗します。`duration`を先に確認しておくと安全です。
+
+## Y軸は上向きから下向きへ
+
+既存のコードへの影響が最も大きいのは、座標の変更です。これまでの草案では、`entityTransform`のY軸は上向きでした。12月9日の変更で、CSSの`transform`と同じ**下向き**になりました。次の例は、向きの違いだけを示したものです。
+
+```js
+// これまでの草案：上へ10センチ
+model.entityTransform = new DOMMatrix().translate(0, 0.1, 0);
+
+// 新しい草案：上へ10センチ
+model.entityTransform = new DOMMatrix().translate(0, -0.1, 0);
+```
+
+回転の向きもCSSに合わせて変わります。環境マップの回転も同じ座標を使います。[Safari 27で使える`<model>`要素](/tech-articles/safari-27-html-model-element-spatial-web)が新しい向きに切り替わったかどうかは、確認できていません。今動いているコードを先に書き換えるのではなく、まず矢印のように上下が分かるモデルを使って、対象のブラウザでの向きを確かめてください。
+
+## 今から準備できること
+
+本番のサイトでは、GLBかUSDZと代替画像を用意する今の方法を続けるのが現実的です。STLを配信しているサイトなら、元データの単位がミリかどうかを記録しておくと、対応ブラウザが出たときに寸法の間違いを防げます。
+
+`entityTransform`を使っている場合は、上下の向きを決める処理を1か所にまとめておくと、あとで直しやすくなります。
+
+## 参考情報
+
+- [The `<model>` element（コミュニティグループの草案）](https://immersive-web.github.io/model-element/)
+- [対応形式と寸法の文書](https://github.com/immersive-web/model-element/blob/main/model-formats.md)
+- [座標軸の変更 #197](https://github.com/immersive-web/model-element/pull/197)
+- [surfacecolor属性 #198](https://github.com/immersive-web/model-element/pull/198)
+- [アニメーション再生API #200](https://github.com/immersive-web/model-element/pull/200)
+- [12月1日の議事録（草案）](https://www.w3.org/2026/12/01-immersive-web-minutes.html)

@@ -1,0 +1,71 @@
+---
+title: "PICO Space Proが中国で発売。PICO OS 6のWebXR対応で分かっていること"
+description: "PICOの新型MRヘッドセットPICO Space Proが中国で発売されました。価格と主な仕様、PICO OS 6の開発者向け資料にあるWebXR対応、日本での発売など未確認の点を整理します。"
+date: "2026-12-22"
+category: "NEWS"
+tags: ["PICO", "PICO Space Pro", "PICO OS 6", "WebXR", "ヘッドセット"]
+author: "BANGEO Team"
+thumbnail: "/assets/news/pico-developer-special-event-2026.webp"
+---
+
+PICOは2026年12月2日、中国で新型MRヘッドセット**PICO Space Pro**を発表しました。[3月に「Project Swan」のコードネームで予告されていた製品](https://developer.picoxr.com/blog/pico-developer-special-event-2026/)で、新しいPICO OS 6で動きます。
+
+[IT之家の12月6日の報道](https://ithome.com/1/037/611.htm)によると、中国での通常価格は256GBモデルが15,999元、512GBモデルが17,499元です。最初の5日間の数量限定販売が終わり、12月6日からは通常価格で予約を受け付けています。届くのは12月20日ごろの見込みとされています。
+
+日本での発売日と価格は、公式の発表が見つかっていません。WebXR開発者にとっては、PICOの開発者向け資料に**ブラウザで開くWebXRコンテンツ**が対応アプリの種類として載っている点が手がかりになります。
+
+## 主な仕様
+
+[中国の製品ページ](https://www.picoxr.com/cn/products/pico-space-pro/specs)に記載されている内容です。
+
+| 項目 | PICO Space Pro |
+| --- | --- |
+| ディスプレイ | 1.35インチのMicro-OLEDを2枚。片目3840×3552 |
+| リフレッシュレート | 90Hz（初期設定） |
+| 視野角 | 水平105度、垂直85度 |
+| 重さ | ヘッドセット264g（ケーブルを除く）、別体の本体390g |
+| 保存容量 | 256GBまたは512GB |
+| コントローラー | 別売り。6DoF対応 |
+
+頭に着ける部分と、計算やバッテリーを受け持つ本体を分けた作りです。視線とピンチ、ハンドトラッキングでも操作できます。
+
+## PICO OS 6の資料にあるWebXRの記載
+
+PICO Developerの[アプリの種類を説明する資料](https://developer.picoxr.com/document/discover/spatial-app-types/)では、没入型アプリとして次の2つが挙げられています。
+
+- WebXRを使った没入型Webアプリ
+- ブラウザで開くWebXRコンテンツ
+
+使えるAPIの欄には「WebXR + WebGPU/WebGL」とあります。没入型アプリはほかのアプリを閉じて単独で動く、という説明もあります。PICO OS 6の特徴である「複数のアプリを並べて使う」機能は、WebXRの体験中には使えないことになります。
+
+HTMLやCSSで、ほかのアプリと並べて使える立体的な画面を作る場合は、[PICO OS 6の紹介ページ](https://developer.picoxr.com/pico-os-6/)にあるWebSpatial SDKが別の選択肢になります。
+
+## まだ分からないこと
+
+資料に書かれているのはOSとしての対応です。PICO Space Proの実機で何が動くかは、まだ確認できていません。
+
+| 確認したい点 | 現在の状況 |
+| --- | --- |
+| 標準ブラウザのバージョン | 記載を確認できていない |
+| `immersive-ar`、平面検出、アンカー、深度センシング | WebXRから使えるかは未確認。OSの機能として平面検出などの案内はある |
+| WebGPUでのXR描画 | APIの欄に記載はあるが、利用条件は未確認 |
+| 中国以外での発売 | [開発者向けFAQ](https://developer.picoxr.com/document/discover/faqs-for-project-swan-and-pico-os-6/)は「2026年に世界で発売」と案内しているが、日付はない。[Road to VR](https://roadtovr.com/pico-space-pro-launch-date-specs-price/)は2027年になると報じている |
+| 日本での発売 | 発売日、価格ともに未発表 |
+
+PICO 4やPICO 4 Ultraを使っている人は、PICO OS 6へ更新できない点にも注意してください。FAQには、PICO OS 6が動くのはPICO Space Proと新しいPICO Emulatorだけで、これまでの機種はPICO OS 5のままだと書かれています。
+
+## 実機がなくても試せる準備
+
+PICO EmulatorではPICO OS 6そのものが動き、頭の動きや一部の手の操作を再現できるとされています。Windowsではビデオメモリ8GB、MacではMシリーズのチップが目安です。
+
+ただし、エミュレーターのブラウザでWebXRがどこまで動くかは確認していません。既存のWebXRコンテンツを確かめるなら、[Immersive WebのVRサンプル](https://immersive-web.github.io/webxr-samples/immersive-vr-session.html)が開けるかを最初に見て、次に自分のコンテンツを試してください。コントローラーが別売りなので、手だけで開始と終了ができるかも見ておきたい点です。
+
+## 参考情報
+
+- [PICO：PICO Space Proの仕様（中国語）](https://www.picoxr.com/cn/products/pico-space-pro/specs)
+- [PICO Developer：Spatial app types](https://developer.picoxr.com/document/discover/spatial-app-types/)
+- [PICO Developer：PICO Space Pro & PICO OS 6 FAQ](https://developer.picoxr.com/document/discover/faqs-for-project-swan-and-pico-os-6/)
+- [IT之家：PICO Space Proの発表（中国語）](https://www.ithome.com/1/035/779.htm)
+- [IT之家：通常価格での予約開始（中国語）](https://ithome.com/1/037/611.htm)
+- [Road to VR：中国以外での発売時期（英語）](https://roadtovr.com/pico-space-pro-launch-date-specs-price/)
+- [BANGEO：PICO OS 6の発表まとめ](/tech-articles/pico-developer-special-event-2026)
