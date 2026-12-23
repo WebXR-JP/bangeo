@@ -30,9 +30,10 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 		features: [
 			"ChromiumベースのMeta Questシリーズ標準ブラウザで、immersive-vrとimmersive-arに対応しています",
 			"Hand Input Module（15.1+）、Depth Sensing（146.0+ / depth projection）、WebXRでのWebGPU描画（156.0+）に対応しています",
+			"158.0で、動画レイヤーのallowSyntheticStereo、WebGPUでのDepth Sensingと動画レイヤー、没入モードのBluetoothゲームパッドに対応しました",
 		],
 		notes:
-			"2026年12月22日確認。公式ページで確認できる最新は157.0（2026年11月18日付、Chromium 157）です。152.1で加わったWebGPU composition layersは実験機能として案内されています。端末ごとの配布状況や実測結果は未確認です。一次情報: https://developers.meta.com/vr/downloads/package/browser/157.0/?view=full_width",
+			"2026年12月23日確認。公式ページで確認できる最新は158.0（2026年12月14日付、Chromium 158）です。152.1で加わったWebGPU composition layersは実験機能として案内されています。端末ごとの配布状況や実測結果は未確認です。一次情報: https://developers.meta.com/vr/downloads/package/browser/158.0?view=full_width",
 	},
 	{
 		id: "wolvic",

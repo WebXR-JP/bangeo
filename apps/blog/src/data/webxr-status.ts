@@ -82,7 +82,7 @@ export const WEBXR_SPEC_UPDATES: WebXRSpecUpdate[] = [
 		docType: "ワーキングドラフト（WD）",
 		specUrl: "https://www.w3.org/TR/2026/WD-webxrlayers-1-20261218/",
 		summary:
-			"2026年12月18日公開のワーキングドラフトです。動画用レイヤーの機能が増え、平面パネルの寸法の説明が明確になりました。新しい動画機能のブラウザ対応は確認できていません。",
+			"2026年12月18日公開のワーキングドラフトです。動画用レイヤーの機能が増え、平面パネルの寸法の説明が明確になりました。新しい動画機能のうちallowSyntheticStereoは、Quest Browser 158.0のリリースノートに記載があります。",
 		changes: [
 			"魚眼レンズの映像を表示するXRFisheyeLayerの追加",
 			"左右の映像を別々に持つ動画向けのstereoレイアウトを定義",
@@ -225,7 +225,7 @@ export const WEBXR_WG_DISCUSSIONS: WebXRWgDiscussion[] = [
 ];
 
 export const WEBXR_STATUS_META = {
-	browserReferencesLastChecked: "2026年12月22日",
+	browserReferencesLastChecked: "2026年12月23日",
 	deviceNotes: {
 		xrealAura: {
 			lastChecked: "2026年12月22日",
@@ -241,7 +241,7 @@ export const WEBXR_STATUS_META = {
 		chromeStatus: "https://chromestatus.com/features?q=webxr",
 		mdnBcd: "https://github.com/mdn/browser-compat-data",
 		metaHorizonReleaseNotes:
-			"https://developers.meta.com/vr/downloads/package/browser/157.0/?view=full_width",
+			"https://developers.meta.com/vr/downloads/package/browser/158.0?view=full_width",
 	},
 };
 
@@ -374,6 +374,7 @@ export const WEBXR_FEATURES: WebXRFeature[] = [
 	},
 	{
 		specLastChecked: "2026年12月22日",
+		supportLastChecked: "2026年12月23日",
 		name: "WebXR Layers API Level 1",
 		stage: 3,
 		category: "Rendering",
@@ -384,7 +385,7 @@ export const WEBXR_FEATURES: WebXRFeature[] = [
 			safari: "未対応",
 		},
 		description:
-			"W3Cのワーキングドラフト（2026年12月18日）。コンポジターが管理するレイヤーを使い、描画効率や視認性、遅延の改善を目指す仕様です。Chromeの対応は基本機能のみで、動画用のXRMediaBindingは未対応です。12月の草案で加わった魚眼映像などの対応は未確認です。",
+			"W3Cのワーキングドラフト（2026年12月18日）。コンポジターが管理するレイヤーを使い、描画効率や視認性、遅延の改善を目指す仕様です。Chromeの対応は基本機能のみで、動画用のXRMediaBindingは未対応です。12月の草案で加わった機能のうち、allowSyntheticStereoはQuest Browser 158.0で対応が記載されました。魚眼映像のXRFisheyeLayerの対応は未確認です。",
 		specUrl: "https://www.w3.org/TR/webxrlayers-1/",
 	},
 	{
@@ -434,6 +435,7 @@ export const WEBXR_FEATURES: WebXRFeature[] = [
 	},
 	{
 		specLastChecked: "2026年12月22日",
+		supportLastChecked: "2026年12月23日",
 		name: "WebXR/WebGPU Binding Module - Level 1",
 		stage: 2,
 		category: "Rendering",
@@ -444,11 +446,12 @@ export const WEBXR_FEATURES: WebXRFeature[] = [
 			safari: "未対応",
 		},
 		description:
-			"WGのエディターズドラフト（2026年12月15日）。WebGPUを使ってWebXRセッションへ描画するための連携仕様です。Quest Browser 156.0（2026年11月13日）のリリースノートに対応が記載されました。152.1で加わったcomposition layersは実験機能として案内されたもので、個別機能の利用条件は分けて確認してください。Chromeでは実験用フラグが必要です。",
+			"WGのエディターズドラフト（2026年12月15日）。WebGPUを使ってWebXRセッションへ描画するための連携仕様です。Quest Browser 156.0（2026年11月13日）のリリースノートに対応が記載されました。152.1で加わったcomposition layersは実験機能として案内されたもので、個別機能の利用条件は分けて確認してください。158.0ではWebGPUでのDepth Sensingと動画レイヤーも加わりました。Chromeでは実験用フラグが必要です。",
 		specUrl: "https://immersive-web.github.io/webxr-webgpu-binding/",
 	},
 	{
 		specLastChecked: "2026年12月22日",
+		supportLastChecked: "2026年12月23日",
 		name: "WebXR Depth Sensing Module",
 		stage: 3,
 		category: "AR",
@@ -459,7 +462,7 @@ export const WEBXR_FEATURES: WebXRFeature[] = [
 			safari: "未対応",
 		},
 		description:
-			"W3Cのワーキングドラフト（2026年8月25日）。周囲の深度情報を取得し、現実の物体による遮蔽（オクルージョン）などに使う仕様です。Quest Browserは以前から深度の取得に対応し、146.0（2026年4月21日）でdepth projectionが実験機能として加わりました。",
+			"W3Cのワーキングドラフト（2026年8月25日）。周囲の深度情報を取得し、現実の物体による遮蔽（オクルージョン）などに使う仕様です。Quest Browserは以前から深度の取得に対応し、146.0（2026年4月21日）でdepth projectionが実験機能として加わりました。158.0（2026年12月14日）では、WebGPUを使うWebXRでの深度取得が記載されました。",
 		specUrl: "https://www.w3.org/TR/webxr-depth-sensing-1/",
 	},
 	{

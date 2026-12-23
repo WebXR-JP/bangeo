@@ -249,8 +249,8 @@ export default function WebXRStatusPage() {
 							Browserの公式リリースノートなど）。仕様の確認日は各項目に記載しています。
 						</p>
 						<p>
-							確認対象: Quest Browser 157.0（公式リリースノート:
-							2026年11月18日）。
+							確認対象: Quest Browser 158.0（公式リリースノート:
+							2026年12月14日）。
 						</p>
 					</>
 				}
@@ -471,16 +471,17 @@ export default function WebXRStatusPage() {
 									<p>
 										156.0のリリースノートにWebXRでのWebGPU対応が記載されています。152.1で加わったWebGPU
 										composition layersは実験機能で、chrome://flagsのwebxr
-										experimentsが必要です。Metaのv207は開発用SDKのバージョンで、Quest
+										experimentsが必要です。158.0では、WebGPUを使うWebXRでのDepth
+										Sensingと動画レイヤー、動画レイヤーのallowSyntheticStereoが記載されました。Metaのv207は開発用SDKのバージョンで、Quest
 										Browserのバージョンではありません。
 									</p>
 									<p>
 										<ExternalLink
 											href={WEBXR_STATUS_META.sources.metaHorizonReleaseNotes}
-											label="Quest Browser 157.0のリリースノート"
+											label="Quest Browser 158.0のリリースノート"
 											className={NOTE_LINK}
 										>
-											Quest Browser 157.0のリリースノート
+											Quest Browser 158.0のリリースノート
 										</ExternalLink>
 									</p>
 								</dd>
