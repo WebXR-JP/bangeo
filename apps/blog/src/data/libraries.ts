@@ -11,7 +11,7 @@ export const LIBRARIES: Library[] = [
 		id: "immersive-web-sdk",
 		name: "Immersive Web SDK（IWSDK）",
 		description:
-			"Metaが提供するWebXR向けSDKです。Meta QuestやMeta VR Glasses向けの空間UI・入力処理を備えています。2026年12月22日時点の安定版は1.2.0（12月2日公開）で、npm create @iwsdk@latestで始められます。1.3.0はリリース候補の段階です。",
+			"Metaが提供するWebXR向けSDKです。Meta QuestやMeta VR Glasses向けの空間UI・入力処理を備えています。2026年12月24日時点の安定版は1.3.0（日本時間12月23日公開）で、npm create @iwsdk@latestで始められます。1.3.0には、ブラウザ画面の表示をinline-stereoで立体化する機能が加わりました。SDKの説明では、Meta Quest Browserでchrome://flags/#webxr-experimentsを有効にすると利用でき、非対応のブラウザでは通常の表示になります。",
 		repositoryUrl: "https://github.com/facebook/immersive-web-sdk",
 		documentationUrl:
 			"https://developers.meta.com/horizon/documentation/iwsdk/guides/get-started-glasses/",
