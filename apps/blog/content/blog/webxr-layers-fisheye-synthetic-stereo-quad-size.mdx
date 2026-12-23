@@ -2,6 +2,7 @@
 title: "WebXR Layersの動画機能が拡張：魚眼映像、2D動画の立体化、パネル寸法の注意点"
 description: "2026年12月18日付のWebXR Layers草案を解説。魚眼レンズの映像、左右別の映像を持つ動画、2D動画の立体表示に加え、XRQuadLayerのwidthが半分の長さを表す点を整理します。"
 date: "2026-12-22"
+updated: "2026-12-23"
 category: "TECH"
 tags: ["WebXR", "WebXR Layers", "VR動画", "Immersive Web", "Quest Browser"]
 author: "BANGEO Team"
@@ -12,7 +13,7 @@ VRの中で動画や操作パネルをきれいに見せる[WebXR Layers API Lev
 
 さらに、平面パネルの大きさの意味も明確になりました。`width: 1`と書いたパネルの横幅は、1メートルではなく2メートルです。
 
-仕様の草案に入ったことと、ブラウザで使えることは別です。新しい動画機能に対応したブラウザは確認できていません。BANGEOでも実機では試していません。
+仕様の草案に入ったことと、ブラウザで使えることは別です。12月23日の時点では、[Quest Browser 158.0](/tech-articles/quest-browser-158-media-layers-depth-webgpu)のリリースノートに`allowSyntheticStereo`への対応が記載されています。`XRFisheyeLayer`に対応したブラウザは確認できていません。BANGEOでは実機で試していません。
 
 ## 魚眼レンズの映像を変換せずに流せる
 
@@ -68,6 +69,8 @@ const layer = binding.createQuadLayer(video, {
 端末の性能や利用者の設定によって、ブラウザはこの設定を無視したり、途中で切り替えたりできます。立体になっているかをページから調べることもできません。字幕や図面のように奥行きの誤りが困る映像では、使わないほうがよいでしょう。
 
 Quest Browserでは、[154.1](https://developers.meta.com/vr/downloads/package/browser/154.1/)（10月29日付）に、立体動画を自動で見分けてページ内で3D表示する実験フラグが入っています。これは立体用に作られた動画を見分ける機能で、2D動画を立体にする`allowSyntheticStereo`とは別のものです。
+
+その後の[158.0](https://developers.meta.com/vr/downloads/package/browser/158.0?view=full_width)（12月14日付）のリリースノートには、WebXRの動画レイヤーが`allowSyntheticStereo`に対応したことと、MV-HEVCの自動立体表示が記載されました（2026年12月23日追記）。
 
 ## `width: 1`のパネルは横幅2メートル
 

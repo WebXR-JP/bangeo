@@ -1,0 +1,104 @@
+---
+title: "Quest Browser 158.0：2D動画の立体表示に対応、WebGPUでも深度と動画レイヤーが利用可能に"
+description: "2026年12月14日付のQuest Browser 158.0を紹介。WebXRの動画レイヤーのallowSyntheticStereo対応、MV-HEVCの立体表示、WebGPUでのDepth Sensingと動画レイヤー、没入モードのBluetoothゲームパッドを整理します。"
+date: "2026-12-23"
+category: "NEWS"
+tags: ["Meta Quest", "Quest Browser", "WebXR", "WebXR Layers", "WebGPU", "Depth Sensing"]
+author: "BANGEO Team"
+thumbnail: "/assets/news/quest-browser-158-webxr-media-layers.webp"
+---
+
+Metaは、2026年12月14日付の[Browser 158.0リリースノート](https://developers.meta.com/vr/downloads/package/browser/158.0?view=full_width)を公開しました。WebXRでは、**動画レイヤーで2D動画を立体に見せる`allowSyntheticStereo`への対応**と、**WebGPUを使うセッションでの深度の取得と動画レイヤー**が入っています。
+
+WebGPUでWebXRを描いている場合に使いにくかった機能が、まとめて増えた更新です。
+
+## 158.0の主な更新
+
+| 項目 | 公式リリースノートの記載 |
+| --- | --- |
+| 2D動画の立体表示 | WebXRの動画レイヤーが`allowSyntheticStereo`に対応 |
+| 立体動画 | WebXRの動画レイヤーの自動立体表示（MV-HEVC） |
+| WebGPU | WebGPUを使うWebXRでDepth Sensingと動画レイヤーに対応 |
+| 入力 | 没入モードでBluetoothゲームパッドが利用可能に |
+| 音声認識 | 標準のWeb Speech Recognition APIに対応 |
+| ブラウザ | アドレスバーの入力補完、Chromium 158への更新 |
+| 廃止 | 32ビットアプリでのWebViewのサポートを終了 |
+
+## 2D動画を立体に見せる`allowSyntheticStereo`
+
+`allowSyntheticStereo`は、普通の2D動画から奥行きを推定して立体に見せることを許可する設定です。WebXR Layersの[2026年12月18日付の草案](https://www.w3.org/TR/2026/WD-webxrlayers-1-20261218/)に入った項目で、158.0のリリースノートに対応が記載されました。
+
+```js
+const binding = new XRMediaBinding(session);
+
+const layer = binding.createQuadLayer(video, {
+  space: referenceSpace,
+  layout: "mono",
+  allowSyntheticStereo: true,
+});
+
+session.updateRenderState({ layers: [layer, projectionLayer] });
+```
+
+指定は`layout: "mono"`の動画にだけ効きます。草案では、これはブラウザへの希望を伝える設定で、ブラウザは端末の状況や利用者の設定に応じて無視できます。立体になっているかをページから調べる方法もありません。古いバージョンでは指定が単に使われないため、平面のまま表示されても困らない作りにしておくと安全です。
+
+字幕や図面のように、奥行きの推定が外れると困る映像には向きません。
+
+## MV-HEVCの立体動画
+
+リリースノートには、「Auto-stereo Media layers in WebXR (MV-HEVC)」という項目もあります。MV-HEVCは、左目用と右目用の映像を1つのファイルに別々に持てる形式です。
+
+ただし、この短い記載だけでは、どの指定をすれば立体になるのかは分かりません。Layersの草案では、こうした動画に`layout: "stereo"`を使う定義になっていますが、158.0がこの値に対応したとは書かれていません。使う場合は、左右で違う文字を入れた短い動画を用意し、片目ずつ閉じて確かめてください。
+
+## WebGPUでも深度と動画レイヤーが使える
+
+[156.0でWebXRのWebGPU対応がリリースノートに記載](/tech-articles/quest-browser-156-webgpu-webxr)されてから、残っていた差の一部が埋まりました。158.0では、WebGPUを使うセッションでもDepth Sensingと動画レイヤーが使えます。
+
+深度の取得は、[WebXR Depth Sensing Module](https://immersive-web.github.io/depth-sensing/)の草案では`XRGPUBinding.getDepthInformation()`を使います。以下は草案に沿った書き方の例で、158.0の実機では確認していません。
+
+```js
+const session = await navigator.xr.requestSession("immersive-ar", {
+  requiredFeatures: ["webgpu", "depth-sensing"],
+  depthSensing: {
+    usagePreference: ["gpu-optimized"],
+    dataFormatPreference: ["float32", "unsigned-short"],
+  },
+});
+
+const adapter = await navigator.gpu.requestAdapter({ xrCompatible: true });
+const device = await adapter.requestDevice();
+const binding = new XRGPUBinding(session, device);
+
+// フレームのコールバックの中で、視点ごとに取得する
+const depth = binding.getDepthInformation(view);
+if (depth) {
+  const depthView = depth.texture.createView(depth.getViewDescriptor());
+  // このフレーム内で描画に使う
+}
+```
+
+返ってくるテクスチャは、そのフレームの中でだけ使えます。深度の形式は端末によって変わるため、`session.depthDataFormat`を見てシェーダーを合わせてください。
+
+## 没入モードのBluetoothゲームパッド
+
+Bluetoothゲームパッドが没入モードでも使えるようになりました。VR/AR内で動くゲームや遠隔操作のコンテンツでは、確認しておきたい変更です。
+
+リリースノートには、ゲームパッドが`navigator.getGamepads()`と`XRSession.inputSources`のどちらに現れるかは書かれていません。対応する場合は、実機で値の取れ方を確かめてから組み込んでください。
+
+## そのほかの変更
+
+音声認識の標準API（`SpeechRecognition`、`webkitSpeechRecognition`）が使えるようになりました。WebXR専用の機能ではありませんが、キーボードを出しにくいVR内の入力に使える可能性があります。
+
+アプリに組み込むWebViewでは、32ビットアプリのサポートが終了しました。古い32ビットアプリでWebViewを使っている場合は、64ビットへの移行が必要です。
+
+## 公式発表と実機確認の切り分け
+
+本記事は2026年12月23日に公式リリースノートと各仕様の草案を確認して作成しました。BANGEOでは158.0の実機動作や、機種ごとの配布状況を確認していません。
+
+## 参考情報
+
+- [Meta Browser 158.0リリースノート](https://developers.meta.com/vr/downloads/package/browser/158.0?view=full_width)
+- [Meta Horizonのウェブ向けリリースノート](https://developers.meta.com/horizon/release-notes/web/)
+- [WebXR Layers API Level 1（2026年12月18日付）](https://www.w3.org/TR/2026/WD-webxrlayers-1-20261218/)
+- [WebXR Depth Sensing Module](https://immersive-web.github.io/depth-sensing/)
+- [WebXR/WebGPU Binding Module](https://immersive-web.github.io/webxr-webgpu-binding/)

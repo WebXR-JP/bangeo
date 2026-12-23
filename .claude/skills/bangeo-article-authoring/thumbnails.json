@@ -57,6 +57,12 @@
 			"thumbnail": "/assets/news/quest-browser-156-webgpu-webxr.webp"
 		},
 		{
+			"slug": "quest-browser-158-media-layers-depth-webgpu",
+			"filename": "quest-browser-158-webxr-media-layers",
+			"assetDir": "news",
+			"thumbnail": "/assets/news/quest-browser-158-webxr-media-layers.webp"
+		},
+		{
 			"slug": "steam-frame-steamos-0-5-7-webxr",
 			"filename": "pcvr-webxr-guide",
 			"assetDir": "tech",
