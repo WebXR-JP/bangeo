@@ -45,7 +45,7 @@ export const WEBXR_PLATFORMS: PlatformProfile[] = [
 			"Meta Quest、PICO、VIVE、Lynxなどの主要なスタンドアロン型ヘッドセットで利用できます",
 		],
 		notes:
-			"Quest・PICO・VIVEの各公式ストアから導入できます。最新は、GeckoベースのWolvic 1.11とChromiumベースのWolvic 1.5です。どちらも2026年12月17日に公開されました（2026年12月22日確認）。公式の変更点にWebXR APIの追加はありません。一次情報: https://wolvic.com/blog/",
+			"Quest・PICO・VIVEの各公式ストアから導入できます。最新は、GeckoベースのWolvic 1.11.1とChromiumベースのWolvic 1.5です。1.11.1は2026年12月22日、1.5は12月17日に公開されました（2026年12月25日確認）。1.11.1は、一時停止中にすべてのタブを閉じるとアプリが突然終了することがある不具合を直しています。各ストアへの1.11.1の配信状況は確認していません。公式の変更点にWebXR APIの追加はありません。一次情報: https://wolvic.com/blog/ https://github.com/Igalia/wolvic/releases/tag/v1.11.1",
 	},
 	{
 		id: "pico-browser",
